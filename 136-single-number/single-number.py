@@ -1,8 +1,7 @@
 class Solution:
     def singleNumber(self, nums: list[int]) -> int:
-        single  = 0
+        res = 0
         for num in nums:
-            single = single ^ num
+            res =  res ^ num
 
-        print(single)
-        return single
+        return res
