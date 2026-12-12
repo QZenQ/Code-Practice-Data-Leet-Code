@@ -6,18 +6,13 @@
 
 class Solution:
     def hasCycle(self, head: Optional[ListNode]) -> bool:
-        tp = head
-        hp = head
+        slow = head
+        fast = head
 
-        while(True):
-            if(not tp): return False
-            tp = tp.next
+        while fast and fast.next:
+            fast = fast.next.next
+            slow = slow.next
 
-            if(not hp.next or not hp.next.next): return False
+            if(fast == slow): return True
 
-            hp = hp.next.next
-
-            if(hp == tp): return True
-
-
-        
+        return False
