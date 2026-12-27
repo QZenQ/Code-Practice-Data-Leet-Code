@@ -16,11 +16,7 @@ class Solution:
             left = CheckBalance(root.left)
             right = CheckBalance(root.right)
             self.res = not (abs(left - right) > 1) and self.res
-            print(self.res)
-            print(root.val)
-            print(left)
-            print(right)
-
+           
             return max(left, right) + 1
 
         CheckBalance(root)
