@@ -5,30 +5,24 @@
 #         self.left = left
 #         self.right = right
 class Solution:
-    
     def isBalanced(self, root: TreeNode | None) -> bool:
-
+        self.res = True
         
-        def depthDiff(node):
-            if not node:
+
+        def CheckBalance(root):
+            if not root:
                 return 0
 
-            h1 = depthDiff(node.left)
+            left = CheckBalance(root.left)
+            right = CheckBalance(root.right)
+            self.res = not (abs(left - right) > 1) and self.res
+            print(self.res)
+            print(root.val)
+            print(left)
+            print(right)
 
-            if(h1 == -1):return -1
+            return max(left, right) + 1
 
-            h2 = depthDiff(node.right)
-
-            if h2 == -1: return -1
-
-            if(abs(h1 - h2)>1):
-                return -1
-             
-            return max(h1, h2) + 1
-
-        if not root:
-            return True    
-        
-        return depthDiff(root) != -1
-
-        
+        CheckBalance(root)
+        return self.res
+            
