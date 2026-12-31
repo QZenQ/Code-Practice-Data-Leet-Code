@@ -11,12 +11,9 @@ class Solution:
         digits.clear()
 
         while val > 0:
-            val, res = divmod(val, 10)
-            print(val)
-            print(res)
-            print()
+            val, res = divmod(val, 10)          
             digits.append(res)
 
-        res = digits.reverse()
+        digits.reverse()
 
         return digits
